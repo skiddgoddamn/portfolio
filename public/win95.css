@@ -1,0 +1,187 @@
+/* Экранный вид: рабочий стол Windows 95, как на ilya.zaytsv.com. Для печати есть print.css. */
+:root{--gray:#c0c0c0;--navy:#000080;--ui:"Pixelify Sans","MS Sans Serif",Tahoma,sans-serif;--text:Tahoma,Verdana,"DejaVu Sans",Arial,sans-serif;--out:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--in:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:#008080 url(bg.gif) center/cover no-repeat;image-rendering:pixelated;color:#000;font:14px/1.3 var(--ui)}
+.print-only,[hidden]{display:none!important}
+button,select{font:inherit;color:#000;border:0;border-radius:0;background:var(--gray);box-shadow:var(--out);cursor:pointer}
+button:active,button[aria-expanded=true],button[aria-pressed=true]{box-shadow:var(--in)}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.icons{position:fixed;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;width:82px}
+.icons a,.icons button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;background:none;box-shadow:none;border:1px dotted transparent;color:#fff;text-decoration:none;text-align:center;font-size:12px;line-height:1.15;text-shadow:1px 1px #000}
+.icons a:hover,.icons a:focus-visible,.icons button:hover,.icons button:focus-visible{background:var(--navy);border-color:#fff;outline:0}
+.icons img{width:32px;height:32px;object-fit:contain}
+.window{position:fixed;inset:14px 24px 44px 108px;max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;padding:3px;background:var(--gray);box-shadow:var(--out)}
+.window.max{inset:0 0 30px 0;max-width:none}
+.title{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 5px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700}
+.title img{width:16px;height:16px}.title span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.title button{width:20px;height:18px;padding:0;font:700 12px/1 Tahoma,sans-serif}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 4px}
+.bar select{flex:1;min-width:0;height:26px;padding:0 6px;background:#fff;box-shadow:var(--in)}
+.bar a{display:flex;align-items:center;height:26px;padding:0 12px;color:#000;text-decoration:none;box-shadow:var(--out);white-space:nowrap}
+.bar a:active{box-shadow:var(--in)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:270px 1fr;gap:4px}
+.tree,.pane{overflow:auto;background:#fff;box-shadow:var(--in);scrollbar-color:#808080 #dfdfdf}
+.tree{padding:10px 8px}
+.tree a{display:flex;align-items:flex-start;gap:6px;padding:3px 4px;color:#000;text-decoration:none}
+.tree a:hover,.tree a.on{background:var(--navy);color:#fff}
+.tree img{width:16px;height:16px;flex:none}
+.tree summary{cursor:pointer;padding:3px 4px;list-style:none;display:flex;gap:6px;align-items:center}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"+";width:11px;height:11px;border:1px solid #808080;font:10px/9px Tahoma,sans-serif;text-align:center;flex:none}
+.tree details[open]>summary::before{content:"-"}
+.tree details div{margin-left:9px;padding-left:12px;border-left:1px dotted #808080;font-family:var(--text);font-size:12px}
+.tree summary b{font-weight:400;color:#606060;margin-left:auto}
+.pane{padding:24px 28px 40px;font:15px/1.55 var(--text);outline:0}
+.pane h1,.pane h2,.pane h3,.pane p,.pane ul{margin:0}
+.pane h1,.pane h2,.year>h3,.axis,.lane{font-family:var(--ui)}
+.pane h1{font-size:40px;line-height:1.05}
+.pane h2{font-size:26px;line-height:1.15;margin-bottom:16px}
+.pane h3,.pane h4{margin:0;font-size:16px;line-height:1.35;font-weight:700}
+.pane a{color:#0000ee}
+.pane .role{font-size:18px;line-height:1.4;margin-top:12px;max-width:36em}
+.pane .intro{margin-top:8px;max-width:44em}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.links .btn{font:700 15px var(--ui);color:#000;text-decoration:none;background:var(--gray);box-shadow:var(--out);padding:9px 18px}
+.links .btn:active{box-shadow:var(--in)}
+.pane section{margin-top:32px;padding-top:24px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff;scroll-margin-top:0}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 32px}
+.lane-scroll{overflow-x:auto}.lanes{min-width:900px}
+.axis,.lane{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.axis span{padding:0 0 6px 5px;border-left:1px solid #808080;font-weight:700}
+.lane{margin-top:3px;background:linear-gradient(90deg,#c0c0c0 1px,transparent 1px) 0 0/calc(100%/var(--years)) 100%}
+.lane a,.lane i{height:24px;min-width:0}
+.lane a{display:flex;align-items:center;padding-inline:7px;white-space:nowrap;font-size:13px;color:#fff;background:var(--navy)}
+.lane a.job{background:#808080}.lane a.out{justify-content:flex-end;background:none;color:#000}
+.lane i{background:var(--navy)}.lane i.job{background:#808080}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.work+.work{margin-top:28px}
+.work img{width:100%;height:auto;display:block;padding:2px;box-shadow:var(--in);image-rendering:auto}
+.pane .work p,.job-body p{margin-top:4px}
+.work ul{margin-top:8px!important;padding-left:18px}
+.pane .stack{color:#505050;font-size:13px}
+.year{scroll-margin-top:0}.year+.year{margin-top:34px}
+.year>h3{position:sticky;top:-24px;z-index:1;font-size:24px;padding:4px 10px;margin:0 -10px 14px;background:var(--gray);box-shadow:var(--out)}
+.entry{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;scroll-margin-top:50px}
+.entry+.entry{margin-top:20px}
+.when{color:#505050;font-size:14px;line-height:1.55}
+.skills{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+.skills dt{font-weight:700}.skills dd{margin:0}
+.pane footer{margin-top:32px;padding-top:24px;border-top:1px solid #808080}
+.status{display:flex;gap:3px;margin-top:3px;font-size:13px}
+.status span{padding:3px 8px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080}.status span:first-child{flex:1}
+.taskbar{position:fixed;inset:auto 0 0;height:30px;display:flex;align-items:center;gap:5px;padding:3px;background:var(--gray);border-top:1px solid #fff;z-index:5}
+.taskbar button{height:24px;display:flex;align-items:center;gap:6px;padding:0 8px}
+.taskbar img{width:16px;height:16px}.taskbar #start{font-weight:700}
+.taskbar time{margin-left:auto;padding:3px 10px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080}
+.startmenu{position:fixed;left:3px;bottom:31px;z-index:6;display:flex;padding:3px;background:var(--gray);box-shadow:var(--out)}
+.startmenu>b{writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 5px;background:linear-gradient(0deg,#1084d0,#000080);color:#fff;font-size:19px}
+.startmenu a{display:flex;align-items:center;gap:10px;padding:7px 22px 7px 8px;color:#000;text-decoration:none}
+.startmenu a:hover,.startmenu a:focus-visible{background:var(--navy);color:#fff;outline:0}
+.startmenu img{width:20px;height:20px}
+@media(max-width:1000px){.split{grid-template-columns:200px 1fr}.work{grid-template-columns:1fr}.work img{max-width:460px}}
+@media(max-width:760px){
+ .icons{display:none}.window,.window.max{inset:0 0 40px 0}.split{grid-template-columns:1fr}.tree{display:none}
+ #max{display:none}.pane{padding:18px 16px 32px}.pane h1{font-size:34px}.year>h3{top:-18px}
+ .bar label{display:none}.bar select,.bar a{height:40px;font-size:16px}
+ .entry{grid-template-columns:1fr;gap:0}.skills{grid-template-columns:1fr;gap:0}.skills dd{margin-bottom:10px}
+ .taskbar{height:40px}.taskbar button{height:34px}.startmenu{bottom:41px}.startmenu a{padding-block:11px}
+ .title button{width:32px;height:28px}
+}
+/* Читаемость: пиксельный шрифт только у оболочки, в нем плохо различаются цифры */
+.window{inset:8px 8px 38px 100px;max-width:none}
+.bar select,.bar a,.tree,.status,.taskbar time,.pane h1,.pane h2,.year>h3,.axis,.lane,.links .btn{font-family:var(--text)}
+.bar select,.bar a{height:32px;font-size:15px}.bar label{font-family:var(--text);font-size:14px}
+.title{font-size:16px;padding-block:4px}.title button{width:26px;height:22px;font-size:14px}
+.split{grid-template-columns:310px 1fr}
+.tree{font-size:15px}.tree details div{font-size:14px;line-height:1.35}.tree summary,.tree a{padding-block:5px}
+.pane{padding:32px 44px 56px;font-size:17px;line-height:1.6}
+.pane .wrap{max-width:1040px}
+.pane h1{font-size:46px;font-weight:700;letter-spacing:-.02em}
+.pane h2{font-size:29px;font-weight:700;margin-bottom:20px}
+.pane h3,.pane h4{font-size:19px}
+.pane .role{font-size:21px}
+.pane .stack,.when{font-size:15px}
+.pane section{margin-top:40px;padding-top:32px}
+.year>h3{top:-32px;font-size:26px;font-weight:700}
+.entry{grid-template-columns:160px minmax(0,1fr);gap:20px}.entry+.entry{margin-top:28px}
+.lane a,.lane i{height:28px}.lane a{font-size:14px}
+.year .job-body p:not(.stack){max-width:46em}
+@media(max-width:1000px){.split{grid-template-columns:230px 1fr}.pane{padding:26px 26px 44px}.year>h3{top:-26px}}
+@media(max-width:760px){
+ .window,.window.max{inset:0 0 40px 0}.split{grid-template-columns:1fr}
+ .pane{padding:20px 16px 36px}.pane h1{font-size:36px}.pane h2{font-size:25px}.pane .role{font-size:19px}.year>h3{top:-20px}
+ .entry{grid-template-columns:1fr;gap:0}.bar select,.bar a{height:42px;font-size:16px}.title button{width:34px;height:30px}
+}
+.offer{grid-template-columns:1fr 1fr;gap:22px 44px}
+.taskbar #task{white-space:nowrap}
+@media(max-width:760px){.offer{grid-template-columns:1fr}}
+/* Как устроено: какая технология где стоит */
+.how summary{display:inline-block;cursor:pointer;list-style:none;font-size:15px;padding:5px 12px;background:var(--gray);box-shadow:var(--out)}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"+ "}.how[open]>summary::before{content:"- "}
+.how[open]>summary,.how summary:active{box-shadow:var(--in)}
+.how dl{margin:10px 0 0;padding:4px 16px;box-shadow:inset 0 0 0 1px #808080,inset 1px 1px 0 1px #fff}
+.how dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;padding:10px 0}
+.how dl>div+div{border-top:1px solid #c0c0c0}
+.how dt{font-weight:700}.how dd{margin:0}
+.job-body .how{margin-top:10px}.job-body .how dl>div{grid-template-columns:170px minmax(0,1fr);font-size:16px}
+.work>.how{grid-column:1/-1}.work+.work{margin-top:44px}
+@media(max-width:1000px){.how dl>div,.job-body .how dl>div{grid-template-columns:1fr}}
+@media(max-width:760px){.how summary{padding:9px 14px}.how dl{padding:2px 12px}}
+/* Game dev: свернутый раздел внизу */
+.games>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--gray);box-shadow:var(--out)}
+.games>summary::-webkit-details-marker{display:none}
+.games>summary::before{content:"+";flex:none;width:18px;height:18px;background:#fff;border:1px solid #808080;font:700 14px/16px Tahoma,sans-serif;text-align:center}
+.games[open]>summary{box-shadow:var(--in);margin-bottom:26px}.games[open]>summary::before{content:"-"}
+.games .work+.entry{margin-top:40px}
+/* Вся ширина окна: справа не должно оставаться пустого поля */
+.pane .wrap{max-width:1760px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
+.facts{margin:0;padding:8px 20px;background:var(--gray);box-shadow:var(--out);font-size:16px;line-height:1.45}
+.facts>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:8px 0}
+.facts>div+div{border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
+.facts dt{font-weight:700}.facts dd{margin:0}
+.offer>div{display:flex;flex-direction:column}
+.examples{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px;font-size:16px;line-height:1.4}
+.examples span{color:#505050;font-size:15px}
+.work,.entry{scroll-margin-top:16px}.entry{scroll-margin-top:60px}
+@media(min-width:1280px){.top .wrap{grid-template-columns:minmax(0,1fr) minmax(360px,440px)}}
+@media(min-width:1600px){
+ .offer{grid-template-columns:repeat(3,1fr)}
+ .job-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:48px}
+ .job-body>*{grid-column:1}
+ .job-body>.stack{grid-column:2;grid-row:1/3;margin-top:0}
+ .job-body>.how{grid-column:1/-1}
+ .pane .year .job-body p:not(.stack){max-width:none}
+ .how dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+ .how dl>div,.job-body .how dl>div{grid-template-columns:1fr;align-content:start}
+ .how dl>div:nth-child(2){border-top:0}
+ .skills{grid-template-columns:170px 1fr 170px 1fr;gap:14px 24px}
+}
+@media(max-width:760px){.facts{padding:4px 14px}.facts>div{grid-template-columns:104px minmax(0,1fr)}.examples a{padding-block:5px}}
+.order{margin-top:32px;max-width:50em}
+/* Картинки у записей, превью на первом экране, кнопка с остальными проектами */
+.shot{margin:14px 0 0;max-width:460px}
+.shot img,.thumbs img{width:100%;height:auto;display:block;padding:2px;box-shadow:var(--in);image-rendering:auto}
+.shot figcaption{margin-top:4px;font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.thumbs a{padding:4px;background:var(--gray);box-shadow:var(--out);color:#000;text-decoration:none;font-size:14px;line-height:1.3}
+.pane .thumbs a{color:#000}.thumbs a:active{box-shadow:var(--in)}
+.thumbs span{display:block;padding:4px 3px 1px;overflow:hidden;text-overflow:ellipsis}
+.more{margin-top:28px}
+.more>summary{display:inline-block;cursor:pointer;list-style:none;font-weight:700;font-size:16px;padding:9px 18px;background:var(--gray);box-shadow:var(--out)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+ "}.more[open]>summary::before{content:"- "}
+.more[open]>summary{box-shadow:var(--in);margin-bottom:24px}
+@media(min-width:1600px){
+ .job-body{grid-template-columns:minmax(0,1fr) 340px}
+ .job-body.has-shot{grid-template-rows:auto auto auto 1fr}
+ .job-body.has-shot>.stack{grid-row:3}
+ .job-body>.shot{grid-column:2;grid-row:1/5;margin:4px 0 0}
+ .job-body.has-shot>.stack{grid-column:1;margin-top:6px}
+ .job-body.has-shot>.how:not([open]){grid-column:1;grid-row:4;justify-self:start}
+}
+@media(max-width:760px){.thumbs{grid-template-columns:1fr 1fr}}
+.thumbs{margin-top:0;grid-column:1/-1}
+@media(min-width:1600px){.top .wrap{grid-template-rows:auto 1fr}.facts{grid-column:2;grid-row:1/3}.thumbs{grid-column:1;grid-row:2}}
